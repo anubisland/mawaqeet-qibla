@@ -12,3 +12,7 @@
 - **الجدول الشهري والتصدير:** عرض الشهر كاملاً مع الطباعة/PDF وتصدير ملف تقويم `.ics`.
 - **متابعة الصلوات والسنن + التنبيهات:** قائمة متابعة يومية للفروض والسنن الرواتب + إشعارات المتصفح ونغمة تنبيه لطيفة.
 - **ثنائي اللغة (عربي / إنجليزي) + الوضع الفاتح والداكن + التحكم في الخط وحجمه + قابل للتثبيت كـ PWA.**
+
+## Hosting
+
+Served at https://mawaqeet.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh`. GitHub Pages continues to work, because all paths are relative.
