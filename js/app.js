@@ -128,6 +128,10 @@
     return dict[key] !== undefined ? dict[key] : key;
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
   function getCityDisplayName(city) {
     if (state.lang === 'ar') {
       return city.countryAr ? `${city.nameAr}، ${city.countryAr}` : city.nameAr;
@@ -596,8 +600,8 @@
       } else {
         dropdown.innerHTML = items.slice(0, 12).map((c, idx) => `
           <div class="search-item" data-idx="${idx}">
-            <strong>${state.lang === 'ar' ? c.nameAr : c.nameEn}</strong>
-            <span style="color:var(--text-muted); font-size:0.84rem;">${state.lang === 'ar' ? c.countryAr : c.countryEn}</span>
+            <strong>${escapeHtml(state.lang === 'ar' ? c.nameAr : c.nameEn)}</strong>
+            <span style="color:var(--text-muted); font-size:0.84rem;">${escapeHtml(state.lang === 'ar' ? c.countryAr : c.countryEn)}</span>
           </div>
         `).join('');
         dropdown.querySelectorAll('.search-item[data-idx]').forEach((el) => {

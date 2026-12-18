@@ -125,6 +125,8 @@
       </g>
     `;
 
+    const esc = (str) => String(str).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
     svgEl.innerHTML = `
       <rect width="${width}" height="${height}" rx="16" fill="none"/>
       ${grid}
@@ -132,10 +134,10 @@
       <path d="${pathD}" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>
       <circle cx="${kPos.x}" cy="${kPos.y}" r="11" fill="#fbbf24" fill-opacity="0.28"/>
       <circle cx="${kPos.x}" cy="${kPos.y}" r="5.5" fill="#d97706" stroke="#fff" stroke-width="2"/>
-      <text x="${kPos.x}" y="${kPos.y - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">🕋 ${makkahLabel}</text>
+      <text x="${kPos.x}" y="${kPos.y - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">🕋 ${esc(makkahLabel)}</text>
       <circle cx="${uPos.x}" cy="${uPos.y}" r="10" fill="#10b981" fill-opacity="0.28"/>
       <circle cx="${uPos.x}" cy="${uPos.y}" r="5" fill="#059669" stroke="#fff" stroke-width="2"/>
-      <text x="${uPos.x}" y="${uPos.y + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">📍 ${userLabel}</text>
+      <text x="${uPos.x}" y="${uPos.y + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">📍 ${esc(userLabel)}</text>
     `;
   }
 
